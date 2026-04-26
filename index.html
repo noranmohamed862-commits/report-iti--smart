@@ -1,0 +1,571 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Smart Care — Project Submission</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      :root {
+        --teal: #0f6e56;
+        --teal-d: #085041;
+        --teal-l: #e8f7f2;
+        --teal-m: #1d9e75;
+        --text: #1a1a1a;
+        --muted: #6b6b6b;
+        --border: #e0ddd8;
+        --bg: #fafaf8;
+        --white: #fff;
+        --accent: #d85a30;
+      }
+      body {
+        font-family: "DM Sans", sans-serif;
+        background: var(--bg);
+        color: var(--text);
+      }
+
+      /* PAGE */
+      .page {
+        max-width: 820px;
+        margin: 40px auto;
+        background: var(--white);
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        overflow: hidden;
+        box-shadow: 0 8px 48px rgba(0, 0, 0, 0.07);
+      }
+
+      /* HEADER */
+      .page-header {
+        background: var(--teal-d);
+        padding: 36px 48px 32px;
+        position: relative;
+        overflow: hidden;
+      }
+      .page-header::after {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 4px;
+        background: linear-gradient(90deg, var(--teal-m), transparent);
+      }
+      .ph-label {
+        font-size: 10px;
+        letter-spacing: 3px;
+        text-transform: uppercase;
+        color: rgba(255, 255, 255, 0.4);
+        margin-bottom: 10px;
+      }
+      .ph-title {
+        font-family: "Cormorant Garamond", serif;
+        font-size: 42px;
+        font-weight: 700;
+        color: white;
+        line-height: 1;
+        margin-bottom: 6px;
+        letter-spacing: -0.5px;
+      }
+      .ph-title em {
+        font-style: italic;
+        color: var(--teal-m);
+        font-weight: 400;
+      }
+      .ph-sub {
+        font-size: 12px;
+        color: rgba(255, 255, 255, 0.45);
+        letter-spacing: 0.5px;
+      }
+
+      /* META STRIP */
+      .meta-strip {
+        background: var(--teal-l);
+        border-bottom: 1px solid var(--border);
+        padding: 20px 48px;
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 16px;
+      }
+      .meta-item {
+      }
+      .meta-label {
+        font-size: 9px;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        color: var(--muted);
+        margin-bottom: 4px;
+      }
+      .meta-value {
+        font-size: 13px;
+        font-weight: 500;
+        color: var(--text);
+      }
+
+      /* BODY */
+      .form-body {
+        padding: 40px 48px 48px;
+      }
+
+      /* SECTION */
+      .section {
+        margin-bottom: 36px;
+      }
+      .section:last-child {
+        margin-bottom: 0;
+      }
+
+      .sec-header {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 16px;
+        padding-bottom: 12px;
+        border-bottom: 2px solid var(--teal-l);
+      }
+      .sec-num {
+        width: 28px;
+        height: 28px;
+        background: var(--teal);
+        color: white;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 12px;
+        font-weight: 600;
+        flex-shrink: 0;
+      }
+      .sec-title {
+        font-family: "Cormorant Garamond", serif;
+        font-size: 20px;
+        font-weight: 700;
+        color: var(--text);
+      }
+      .sec-sub {
+        font-size: 11px;
+        color: var(--muted);
+        font-style: italic;
+        margin-left: auto;
+      }
+
+      /* ANSWER BOX */
+      .answer {
+        background: var(--bg);
+        border: 1px solid var(--border);
+        border-left: 3px solid var(--teal);
+        border-radius: 8px;
+        padding: 18px 22px;
+        font-size: 13.5px;
+        line-height: 1.75;
+        color: var(--text);
+      }
+      .answer p {
+        margin-bottom: 8px;
+      }
+      .answer p:last-child {
+        margin-bottom: 0;
+      }
+      .answer strong {
+        font-weight: 600;
+        color: var(--teal-d);
+      }
+
+      /* SUB-ITEMS (for AI Trinity) */
+      .trinity-grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 12px;
+        margin-top: 4px;
+      }
+      .trinity-item {
+        background: var(--white);
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        padding: 14px 18px;
+        display: flex;
+        gap: 14px;
+        align-items: flex-start;
+      }
+      .trinity-badge {
+        font-size: 10px;
+        font-weight: 600;
+        letter-spacing: 1px;
+        text-transform: uppercase;
+        padding: 4px 10px;
+        border-radius: 20px;
+        flex-shrink: 0;
+        margin-top: 1px;
+      }
+      .badge-llm {
+        background: #e6f1fb;
+        color: #185fa5;
+      }
+      .badge-rag {
+        background: #eeedfe;
+        color: #534ab7;
+      }
+      .badge-agent {
+        background: #e1f5ee;
+        color: #0f6e56;
+      }
+      .trinity-text {
+        font-size: 13px;
+        line-height: 1.6;
+        color: var(--text);
+      }
+      .trinity-text strong {
+        color: var(--teal-d);
+        font-weight: 600;
+      }
+
+      /* Competition table */
+      .comp-row {
+        display: grid;
+        grid-template-columns: 160px 1fr;
+        gap: 0;
+        border-radius: 8px;
+        overflow: hidden;
+        border: 1px solid var(--border);
+        margin-bottom: 10px;
+      }
+      .comp-row:last-child {
+        margin-bottom: 0;
+      }
+      .comp-label-cell {
+        background: var(--teal-d);
+        color: white;
+        padding: 12px 16px;
+        font-size: 11px;
+        font-weight: 600;
+        letter-spacing: 0.5px;
+        text-transform: uppercase;
+        display: flex;
+        align-items: center;
+      }
+      .comp-val-cell {
+        padding: 12px 18px;
+        font-size: 13px;
+        line-height: 1.6;
+        background: var(--bg);
+      }
+
+      /* Stack */
+      .stack-row {
+        display: grid;
+        grid-template-columns: repeat(5, 1fr);
+        gap: 10px;
+      }
+      .stack-item {
+        background: var(--white);
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        padding: 14px 16px;
+        text-align: center;
+      }
+      .stack-icon {
+        font-size: 20px;
+        margin-bottom: 6px;
+      }
+      .stack-layer {
+        font-size: 9px;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        color: var(--muted);
+        margin-bottom: 4px;
+      }
+      .stack-tech {
+        font-size: 12.5px;
+        font-weight: 600;
+        color: var(--text);
+      }
+
+      /* Risk */
+      .risk-box {
+        background: #fff8f6;
+        border: 1px solid #f5c9bc;
+        border-left: 3px solid var(--accent);
+        border-radius: 8px;
+        padding: 16px 20px;
+      }
+      .risk-label {
+        font-size: 9.5px;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        color: var(--accent);
+        margin-bottom: 6px;
+        font-weight: 600;
+      }
+      .risk-text {
+        font-size: 13px;
+        line-height: 1.65;
+        color: var(--text);
+      }
+
+      /* FOOTER */
+      .page-footer {
+        background: var(--teal-d);
+        padding: 18px 48px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+      .pf-brand {
+        font-family: "Cormorant Garamond", serif;
+        font-size: 18px;
+        color: white;
+        font-weight: 700;
+      }
+      .pf-brand em {
+        color: var(--teal-m);
+        font-style: italic;
+        font-weight: 400;
+      }
+      .pf-note {
+        font-size: 10px;
+        color: rgba(255, 255, 255, 0.35);
+        letter-spacing: 1.5px;
+        text-transform: uppercase;
+      }
+
+      @media print {
+        body {
+          background: white;
+        }
+        .page {
+          margin: 0;
+          border: none;
+          border-radius: 0;
+          box-shadow: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="page">
+      <!-- HEADER -->
+      <div class="page-header">
+        <div class="ph-label">
+          AI Project Submission · Healthcare Technology
+        </div>
+        <div class="ph-title">Smart<em>Care</em></div>
+        <div class="ph-sub">
+          Intelligent Medical Booking & Training Platform
+        </div>
+      </div>
+
+      <!-- META -->
+      <div class="meta-strip">
+        <div class="meta-item">
+          <div class="meta-label">Project Title</div>
+          <div class="meta-value">SmartCare Platform</div>
+        </div>
+        <div class="meta-item">
+          <div class="meta-label">Team Name</div>
+          <div class="meta-value">SmartCare Team</div>
+        </div>
+        <div class="meta-item">
+          <div class="meta-label">Target Industry</div>
+          <div class="meta-value">Healthcare</div>
+        </div>
+        <div class="meta-item">
+          <div class="meta-label">Team Members</div>
+          <div class="meta-value">5 Engineers</div>
+        </div>
+      </div>
+
+      <!-- BODY -->
+      <div class="form-body">
+        <!-- 1. CORE PROBLEM -->
+        <div class="section">
+          <div class="sec-header">
+            <div class="sec-num">1</div>
+            <div class="sec-title">The Core Problem — The "Why"</div>
+          </div>
+          <div class="answer">
+            <p>
+              In Egypt, patients face two critical barriers:
+              <strong>finding a trusted, available doctor quickly</strong> and
+              affording routine check-ups. At the same time, medical students —
+              especially in dentistry — struggle to find real clinical cases for
+              hands-on training, often losing months of practical experience.
+            </p>
+            <p>
+              The existing landscape is fragmented: phone-based booking, zero
+              transparency, no digital records, and no bridge between patients
+              who need affordable care and students who need real cases to
+              practice on.
+            </p>
+          </div>
+        </div>
+
+        <!-- 2. SOLUTION -->
+        <div class="section">
+          <div class="sec-header">
+            <div class="sec-num">2</div>
+            <div class="sec-title">
+              The Solution & Value Proposition — The "What"
+            </div>
+          </div>
+          <div class="answer">
+            <p>
+              <strong>SmartCare</strong> is an AI-powered medical platform that
+              connects three groups in one ecosystem: patients, doctors, and
+              medical students. Patients book appointments in seconds —
+              including emergency fast-track slots — and maintain a full digital
+              health record (prescriptions, lab results, scans).
+            </p>
+            <p>
+              The single most important benefit:
+              <strong>a verified, AI-matched connection</strong> — every patient
+              reaches the right specialist instantly, and every medical student
+              gets matched with real training cases at a nominal fee, creating a
+              win-win that no existing platform offers.
+            </p>
+          </div>
+        </div>
+
+        <!-- 3. AI TRINITY -->
+        <div class="section">
+          <div class="sec-header">
+            <div class="sec-num">3</div>
+            <div class="sec-title">The AI Trinity Strategy — The "How"</div>
+          </div>
+          <div class="trinity-grid">
+            <div class="trinity-item">
+              <span class="trinity-badge badge-llm">LLM</span>
+              <div class="trinity-text">
+                <strong>Foundation Model — GPT-4 / Claude 3</strong><br />
+                Used for intelligent specialty matching: the patient describes
+                symptoms in natural language, and the LLM reasons over the input
+                to recommend the most appropriate medical specialty and
+                available doctors. Also handles Arabic-English translation for
+                inclusive access across Egypt.
+              </div>
+            </div>
+            <div class="trinity-item">
+              <span class="trinity-badge badge-rag">RAG</span>
+              <div class="trinity-text">
+                <strong
+                  >Knowledge Base — Medical Profiles + Patient Records</strong
+                ><br />
+                The RAG layer reads from a verified database of doctor profiles
+                (specialties, ratings, availability), patient medical histories,
+                and lab results. This grounds the AI's answers in real,
+                up-to-date data — not generic responses — ensuring every
+                recommendation is accurate and personalized.
+              </div>
+            </div>
+            <div class="trinity-item">
+              <span class="trinity-badge badge-agent">Agent</span>
+              <div class="trinity-text">
+                <strong>Autonomous Action — Booking & Matching Agent</strong
+                ><br />
+                The agent autonomously completes the full booking flow: it
+                selects an available slot, confirms the appointment with the
+                doctor's calendar, sends reminders to both parties, and — for
+                students — automatically matches a patient's case profile to a
+                qualified student seeking that specific training scenario.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4. MARKET -->
+        <div class="section">
+          <div class="sec-header">
+            <div class="sec-num">4</div>
+            <div class="sec-title">Market & Competition</div>
+          </div>
+          <div style="display: flex; flex-direction: column; gap: 10px">
+            <div class="comp-row">
+              <div class="comp-label-cell">Primary Users</div>
+              <div class="comp-val-cell">
+                Patients seeking fast &amp; affordable medical access in Egypt;
+                practicing doctors looking to grow their digital patient base;
+                and dentistry / medical students seeking real clinical training
+                cases.
+              </div>
+            </div>
+            <div class="comp-row">
+              <div class="comp-label-cell">The Advantage</div>
+              <div class="comp-val-cell">
+                Existing platforms (Vezeeta, etc.) are simple directory listings
+                — they match by name, not by symptom intelligence. SmartCare's
+                AI layer <strong>understands the patient's problem</strong>,
+                routes them to the right specialist, and uniquely bridges the
+                patient-to-student training gap — a market segment entirely
+                unaddressed by competitors.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 5. EXECUTION PLAN -->
+        <div class="section">
+          <div class="sec-header">
+            <div class="sec-num">5</div>
+            <div class="sec-title">Execution Plan — High Level</div>
+          </div>
+
+          <div class="stack-row" style="margin-bottom: 16px">
+            <div class="stack-item">
+              <div class="stack-icon">⚛️</div>
+              <div class="stack-layer">Web Frontend</div>
+              <div class="stack-tech">React + TypeScript</div>
+            </div>
+            <div class="stack-item">
+              <div class="stack-icon">📱</div>
+              <div class="stack-layer">Mobile App</div>
+              <div class="stack-tech">Flutter</div>
+            </div>
+            <div class="stack-item">
+              <div class="stack-icon">🎨</div>
+              <div class="stack-layer">UI System</div>
+              <div class="stack-tech">Tailwind CSS + shadcn/ui</div>
+            </div>
+            <div class="stack-item">
+              <div class="stack-icon">🔥</div>
+              <div class="stack-layer">Backend (Core)</div>
+              <div class="stack-tech">Firebase</div>
+            </div>
+            <div class="stack-item">
+              <div class="stack-icon">🗄️</div>
+              <div class="stack-layer">Backend (Data)</div>
+              <div class="stack-tech">Supabase</div>
+            </div>
+          </div>
+
+          <div class="risk-box">
+            <div class="risk-label">⚠ Biggest Risk Factor</div>
+            <div class="risk-text">
+              <strong>Cold Start &amp; Data Trust.</strong> The platform's AI
+              quality depends entirely on the richness of its medical database —
+              but building that database requires doctors to join first, who
+              only join when patients are already there. The technical challenge
+              is bootstrapping a verified, high-quality knowledge base from day
+              one while simultaneously acquiring the first 50 doctors. Our
+              mitigation: partner with 2–3 medical universities and pharmacies
+              before launch to seed both supply (doctors/students) and demand
+              (patient referrals).
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- FOOTER -->
+      <div class="page-footer">
+        <div class="pf-brand">Smart<em>Care</em></div>
+        <div class="pf-note">AI Project Submission · 2026</div>
+      </div>
+    </div>
+  </body>
+</html>
